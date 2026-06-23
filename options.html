@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keka Expense Auto-Filler — Options</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Keka Expense Auto-Filler</h1>
+    <p class="subtitle">Configure your vision API key and currency conversion rates. Keys are stored locally in <code>chrome.storage</code> and never leave your browser except when calling the API.</p>
+
+    <form id="options-form">
+      <section>
+        <h2>Vision API</h2>
+        <label>
+          Provider
+          <select id="api-provider" name="apiProvider">
+            <option value="gemini">Google Gemini (Flash — free tier)</option>
+            <option value="openai">OpenAI (GPT-4o)</option>
+            <option value="anthropic">Anthropic (Claude Sonnet)</option>
+          </select>
+        </label>
+        <label id="gemini-model-row">
+          Gemini model
+          <input type="text" id="gemini-model" name="geminiModel" autocomplete="off" placeholder="gemini-2.5-flash" />
+          <span class="hint inline-hint">Free-tier Flash models, e.g. <code>gemini-2.5-flash</code> or <code>gemini-3-flash</code> if available in your region.</span>
+        </label>
+        <label>
+          API Key
+          <input type="password" id="api-key" name="apiKey" autocomplete="off" placeholder="AIza... (from aistudio.google.com)" />
+          <span class="hint inline-hint">Get a free key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com</a> — no credit card required.</span>
+        </label>
+      </section>
+
+      <section>
+        <h2>Currency → INR Rates</h2>
+        <p class="hint">Used to compute Total Payable (INR) for non-INR receipts. INR is always 1.</p>
+        <div id="rates-grid" class="rates-grid"></div>
+        <button type="button" id="add-rate" class="secondary">+ Add currency</button>
+      </section>
+
+      <section>
+        <h2>Keka Form Selectors (Advanced)</h2>
+        <p class="hint">Override default label-based selectors as JSON. Leave blank to use built-in defaults. Example: <code>{"expenseCategory":{"labels":["Expense Category"]}}</code></p>
+        <label>
+          Custom selectors JSON
+          <textarea id="selectors-json" name="selectorsJson" rows="6" placeholder='{"expenseCategory":{"labels":["Expense Category"]}}'></textarea>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button type="submit" id="save-btn">Save settings</button>
+        <span id="status" role="status"></span>
+      </div>
+    </form>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keka Expense Auto-Filler</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header>
+    <h1>Keka Expense Auto-Filler</h1>
+    <a href="#" id="open-options" title="Open settings">Settings</a>
+  </header>
+
+  <section class="upload-section">
+    <label class="upload-zone" id="upload-zone">
+      <input type="file" id="file-input" accept="application/pdf,image/*" multiple hidden />
+      <span class="upload-icon">📄</span>
+      <span>Drop receipts here or click to upload</span>
+      <span class="upload-hint">PDF or images — multiple bills per document supported</span>
+    </label>
+    <div id="file-list" class="file-list"></div>
+    <button type="button" id="extract-btn" disabled>Extract with Vision AI</button>
+  </section>
+
+  <section id="status-section" class="status-section hidden">
+    <div id="status-message"></div>
+    <div id="progress-bar" class="progress-bar hidden"><div class="progress-fill"></div></div>
+  </section>
+
+  <section class="defaults-section">
+    <h3 class="defaults-title">Defaults applied to all rows</h3>
+    <div class="defaults-grid">
+      <label>
+        <span>Expense Category</span>
+        <input type="text" id="default-category" value="G&A - Meetup and Conferences" placeholder="e.g. G&A - Meetup and Conferences" />
+      </label>
+      <label>
+        <span>Project / Cost Center</span>
+        <input type="text" id="default-project" value="General" placeholder="e.g. General" />
+      </label>
+      <label>
+        <span>Currency</span>
+        <input type="text" id="default-currency" value="INR" placeholder="e.g. INR, USD, EUR" />
+      </label>
+    </div>
+  </section>
+
+  <section id="results-section" class="results-section hidden">
+    <div class="results-header">
+      <h2>Extracted line items</h2>
+      <div class="total-row">
+        Total Payable (INR): <strong id="total-inr">0.00</strong>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="results-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Category</th>
+            <th>Subcategory</th>
+            <th>Project / Cost Center</th>
+            <th>Merchant</th>
+            <th>Bill #</th>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Currency</th>
+            <th>Amount</th>
+            <th>INR</th>
+            <th>Comment</th>
+            <th>Flags</th>
+          </tr>
+        </thead>
+        <tbody id="results-body"></tbody>
+      </table>
+    </div>
+    <div class="actions">
+      <button type="button" id="add-row-btn" class="secondary">+ Add row</button>
+      <button type="button" id="fill-btn" class="primary">Fill Keka Form</button>
+    </div>
+  </section>
+
+  <script src="../lib/pdf.min.js"></script>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
